@@ -1,0 +1,14 @@
+{
+  "source": ["aws.s3"],
+  "detail-type": ["Object Created"],
+  "detail": {
+    "bucket": {
+      "name": ["engineering-data-lake-project"]
+    },
+    "object": {
+      "key": [{
+        "prefix": "raw/new/order_items"
+      }]
+    }
+  }
+}
