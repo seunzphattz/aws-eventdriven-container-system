@@ -1,0 +1,81 @@
+These five stages describe the complete lifecycle of an engineering solution. Think of it as **planning → creating → running → looking after → coordinating**.
+
+| Stage           | Simple Meaning                 | What you do                                                                                                                |
+| --------------- | ------------------------------ | -------------------------------------------------------------------------------------------------------------------------- |
+| **Design**      | Plan the solution              | Decide what to build, which technologies to use, how data flows, security, scalability, and architecture.                  |
+| **Build**       | Create the solution            | Write code, create infrastructure, configure databases, develop ETL pipelines, create Docker images, and deploy resources. |
+| **Operate**     | Run the solution               | Execute the application or pipeline, monitor jobs, process data, respond to failures, and ensure users can use the system. |
+| **Maintain**    | Keep the solution healthy      | Fix bugs, update dependencies, improve performance, patch security issues, and make enhancements over time.                |
+| **Orchestrate** | Coordinate multiple components | Automate the order in which services and tasks run, manage dependencies, retries, scheduling, and workflows.               |
+
+### Household analogy
+
+Imagine you're opening a restaurant.
+
+* **Design** → Decide the menu, kitchen layout, seating, and staff roles.
+* **Build** → Buy equipment, decorate the restaurant, and hire staff.
+* **Operate** → Open the restaurant and serve customers every day.
+* **Maintain** → Repair equipment, clean the kitchen, and update the menu.
+* **Orchestrate** → Ensure ingredients arrive before cooking starts, chefs prepare dishes in the correct order, servers deliver meals, and cleaners work after closing.
+
+---
+
+### AWS Data Engineering example
+
+Suppose you're building an e-commerce data pipeline.
+
+#### 1. Design
+
+* Decide data will come from an API.
+* Store raw data in Amazon S3.
+* Process data using ECS containers.
+* Control the workflow with AWS Step Functions.
+* Store KPIs in DynamoDB.
+* Schedule runs with EventBridge.
+
+#### 2. Build
+
+* Write Python ETL code.
+* Create Docker images.
+* Push images to ECR.
+* Create ECS task definitions and clusters.
+* Create S3 buckets and DynamoDB tables.
+* Write the Step Functions state machine.
+* Provision infrastructure using Terraform or CloudFormation.
+
+#### 3. Operate
+
+* EventBridge triggers the workflow.
+* Step Functions starts ECS tasks.
+* Containers process the data.
+* KPIs are written to DynamoDB.
+* CloudWatch records logs and metrics.
+* Engineers monitor successful and failed runs.
+
+#### 4. Maintain
+
+* Fix bugs in the ETL code.
+* Update container images.
+* Improve performance.
+* Rotate secrets and update IAM permissions.
+* Patch dependencies.
+* Add new business requirements.
+
+#### 5. Orchestrate
+
+* EventBridge starts the workflow.
+* Step Functions runs the validation container first.
+* If validation succeeds, run the transformation container.
+* If transformation succeeds, load data into DynamoDB.
+* If a task fails, retry or send an alert.
+* Archive processed files after successful completion.
+
+---
+
+### One-line summary
+
+* **Design** = Decide **what** and **how** to build.
+* **Build** = Create the solution.
+* **Operate** = Run the solution in production.
+* **Maintain** = Keep it reliable and improve it.
+* **Orchestrate** = Coordinate all tasks and services so they execute in the correct order.
